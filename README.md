@@ -27,7 +27,7 @@
 <!--                      WHOAMI TERMINAL                         -->
 <!-- ============================================================ -->
 
-## `$ whoami`
+## `About Me`
 
 ```yaml
 developer:      Naitik Shakya
