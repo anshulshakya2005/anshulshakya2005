@@ -1,0 +1,371 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="Naitik Shakya animated developer clone">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07101f"/>
+      <stop offset="50%" stop-color="#0f2942"/>
+      <stop offset="100%" stop-color="#0d3b3e"/>
+    </linearGradient>
+    <linearGradient id="deskTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="screenGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#9be9a8" stop-opacity="0.05"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9be9a8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#9be9a8" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+      /* 12-second looping story:
+         0–25%  (0–3s):  STAND & WAVE
+         25–42% (3–5s):  WALK TO DESK
+         42–75% (5–9s):  SIT & CODE
+         75–100%(9–12s): SIP COFFEE & CELEBRATE */
+
+      /* Scene visibility */
+      @keyframes sceneStand {
+        0%, 24% { opacity: 1; }
+        26%, 100% { opacity: 0; }
+      }
+      @keyframes sceneWalk {
+        0%, 23% { opacity: 0; }
+        25%, 41% { opacity: 1; transform: translateX(0); }
+        42%, 100% { opacity: 0; transform: translateX(260px); }
+      }
+      @keyframes walkMove {
+        0%, 24% { transform: translateX(0px); }
+        42%, 100% { transform: translateX(255px); }
+      }
+      @keyframes legSwingL {
+        0%, 100% { transform: rotate(-22deg); }
+        50% { transform: rotate(22deg); }
+      }
+      @keyframes legSwingR {
+        0%, 100% { transform: rotate(22deg); }
+        50% { transform: rotate(-22deg); }
+      }
+      @keyframes sceneSit {
+        0%, 40% { opacity: 0; }
+        42%, 75% { opacity: 1; }
+        77%, 100% { opacity: 0; }
+      }
+      @keyframes sceneCelebrate {
+        0%, 74% { opacity: 0; }
+        76%, 98% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+
+      /* Character micro-animations */
+      @keyframes waveArm {
+        0%, 100% { transform: rotate(-20deg); }
+        50% { transform: rotate(28deg); }
+      }
+      @keyframes bob {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4px); }
+      }
+      @keyframes typeL {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(3px); }
+      }
+      @keyframes typeR {
+        0%, 100% { transform: translateY(3px); }
+        50% { transform: translateY(0px); }
+      }
+      @keyframes sipArm {
+        0%, 100% { transform: rotate(0deg); }
+        40%, 60% { transform: rotate(-38deg); }
+      }
+      @keyframes blink {
+        0%, 92%, 100% { transform: scaleY(1); }
+        95% { transform: scaleY(0.1); }
+      }
+      @keyframes floatParticle {
+        0% { transform: translateY(0px); opacity: 0; }
+        20% { opacity: 0.9; }
+        100% { transform: translateY(-55px); opacity: 0; }
+      }
+      @keyframes steam {
+        0% { transform: translateY(0px); opacity: 0.65; }
+        100% { transform: translateY(-18px); opacity: 0; }
+      }
+      @keyframes cursorBlink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes pulseBadge {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.04); }
+      }
+      @keyframes confetti1 {
+        0%, 74% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+        78% { opacity: 1; }
+        98% { opacity: 0; transform: translate(-25px, -48px) rotate(180deg); }
+        100% { opacity: 0; }
+      }
+      @keyframes confetti2 {
+        0%, 74% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+        78% { opacity: 1; }
+        98% { opacity: 0; transform: translate(28px, -55px) rotate(-180deg); }
+        100% { opacity: 0; }
+      }
+
+      .stand-group { animation: sceneStand 12s infinite; }
+      .walk-opacity { animation: sceneWalk 12s infinite; }
+      .walk-move { animation: walkMove 12s ease-in-out infinite; }
+      .leg-l { transform-origin: 0px 0px; animation: legSwingL 0.45s ease-in-out infinite; }
+      .leg-r { transform-origin: 0px 0px; animation: legSwingR 0.45s ease-in-out infinite; }
+      .sit-group { animation: sceneSit 12s infinite; }
+      .celeb-group { animation: sceneCelebrate 12s infinite; }
+      .wave-arm { transform-origin: 20px 0px; animation: waveArm 0.55s ease-in-out infinite; }
+      .bob { animation: bob 1.8s ease-in-out infinite; }
+      .type-l { animation: typeL 0.22s ease-in-out infinite; }
+      .type-r { animation: typeR 0.22s ease-in-out infinite; }
+      .sip-arm { transform-origin: 18px 0px; animation: sipArm 2.4s ease-in-out infinite; }
+      .eye { transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
+      .p1 { animation: floatParticle 2.6s ease-out infinite; }
+      .p2 { animation: floatParticle 3.1s ease-out 0.8s infinite; }
+      .p3 { animation: floatParticle 2.4s ease-out 1.5s infinite; }
+      .steam1 { animation: steam 1.8s ease-out infinite; }
+      .steam2 { animation: steam 1.8s ease-out 0.9s infinite; }
+      .cur { animation: cursorBlink 1s infinite; }
+      .c1 { animation: confetti1 12s ease-out infinite; }
+      .c2 { animation: confetti2 12s ease-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Background room -->
+  <rect width="900" height="320" rx="18" fill="url(#bg)"/>
+  <rect x="1" y="1" width="898" height="318" rx="17" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Subtle grid dots -->
+  <g fill="#58a6ff" opacity="0.12">
+    <circle cx="40" cy="40" r="1.5"/><circle cx="90" cy="40" r="1.5"/><circle cx="140" cy="40" r="1.5"/>
+    <circle cx="40" cy="90" r="1.5"/><circle cx="90" cy="90" r="1.5"/><circle cx="140" cy="90" r="1.5"/>
+    <circle cx="760" cy="40" r="1.5"/><circle cx="810" cy="40" r="1.5"/><circle cx="860" cy="40" r="1.5"/>
+    <circle cx="760" cy="90" r="1.5"/><circle cx="810" cy="90" r="1.5"/><circle cx="860" cy="90" r="1.5"/>
+  </g>
+
+  <!-- Glowing window -->
+  <rect x="60" y="42" width="150" height="105" rx="10" fill="#0b1628" stroke="#1e3a5f" stroke-width="2"/>
+  <circle cx="165" cy="72" r="14" fill="#9be9a8" opacity="0.85"/>
+  <circle cx="171" cy="69" r="12" fill="#0b1628"/>
+  <circle cx="92" cy="66" r="1.6" fill="#e6edf3" opacity="0.8"/>
+  <circle cx="122" cy="84" r="1.2" fill="#58a6ff" opacity="0.9"/>
+  <circle cx="144" cy="58" r="1.4" fill="#e6edf3" opacity="0.7"/>
+  <line x1="135" y1="42" x2="135" y2="147" stroke="#1e3a5f" stroke-width="2"/>
+  <line x1="60" y1="95" x2="210" y2="95" stroke="#1e3a5f" stroke-width="2"/>
+
+  <!-- Wall shelf & achievements -->
+  <rect x="665" y="64" width="175" height="6" rx="3" fill="#334155"/>
+  <rect x="680" y="42" width="22" height="22" rx="3" fill="#58a6ff" opacity="0.85"/>
+  <rect x="706" y="34" width="14" height="30" rx="2" fill="#9be9a8" opacity="0.8"/>
+  <rect x="724" y="45" width="18" height="19" rx="2" fill="#a371f7" opacity="0.85"/>
+  <text x="752" y="57" class="mono" font-size="10" fill="#e6edf3" font-weight="700">9.18 CGPA</text>
+
+  <!-- Floor -->
+  <line x1="30" y1="268" x2="870" y2="268" stroke="#30363d" stroke-width="2"/>
+  <rect x="30" y="269" width="840" height="36" rx="8" fill="#050b16" opacity="0.55"/>
+
+  <!-- Ambient desk glow -->
+  <ellipse cx="520" cy="195" rx="150" ry="85" fill="url(#lampGlow)"/>
+
+  <!-- Desk & Dual Monitors (always present) -->
+  <g transform="translate(430, 128)">
+    <!-- Monitor stand -->
+    <rect x="115" y="72" width="12" height="22" fill="#334155"/>
+    <rect x="96" y="92" width="50" height="6" rx="3" fill="#475569"/>
+    <!-- Left Monitor -->
+    <rect x="18" y="12" width="90" height="62" rx="6" fill="#0b1220" stroke="#475569" stroke-width="2"/>
+    <rect x="23" y="17" width="80" height="52" rx="3" fill="url(#screenGlow)"/>
+    <text x="29" y="31" class="mono" font-size="7.5" fill="#9be9a8">const ai =</text>
+    <text x="29" y="42" class="mono" font-size="7.5" fill="#58a6ff">  ship(&quot;RAG&quot;);</text>
+    <text x="29" y="54" class="mono" font-size="7.5" fill="#d29922">CI: PASS ✓</text>
+    <rect x="81" y="47" width="5" height="8" fill="#9be9a8" class="cur"/>
+    <!-- Right Monitor -->
+    <rect x="118" y="4" width="112" height="70" rx="6" fill="#0b1220" stroke="#58a6ff" stroke-width="2"/>
+    <rect x="123" y="9" width="102" height="60" rx="3" fill="#081426"/>
+    <rect x="130" y="17" width="52" height="4" rx="2" fill="#58a6ff"/>
+    <rect x="130" y="26" width="84" height="4" rx="2" fill="#9be9a8"/>
+    <rect x="130" y="35" width="66" height="4" rx="2" fill="#a371f7"/>
+    <rect x="130" y="44" width="76" height="4" rx="2" fill="#38bdf8"/>
+    <rect x="130" y="53" width="44" height="4" rx="2" fill="#f59e0b"/>
+    <!-- Desk surface -->
+    <rect x="-10" y="96" width="262" height="11" rx="5" fill="url(#deskTop)"/>
+    <!-- Desk legs -->
+    <rect x="4" y="107" width="10" height="33" fill="#1e293b"/>
+    <rect x="228" y="107" width="10" height="33" fill="#1e293b"/>
+    <!-- Coffee mug on desk -->
+    <rect x="200" y="79" width="16" height="17" rx="3" fill="#e6edf3"/>
+    <path d="M216 83 c6 0 6 9 0 9" fill="none" stroke="#e6edf3" stroke-width="2.5"/>
+    <path d="M204 75 c-2 -5 4 -8 1 -13" fill="none" stroke="#cbd5e1" stroke-width="1.5" class="steam1"/>
+    <path d="M211 75 c2 -5 -4 -8 -1 -13" fill="none" stroke="#cbd5e1" stroke-width="1.5" class="steam2"/>
+  </g>
+
+  <!-- Chair (always visible beside desk) -->
+  <g transform="translate(362, 185)">
+    <rect x="0" y="0" width="10" height="46" rx="4" fill="#334155"/>
+    <rect x="0" y="42" width="46" height="10" rx="4" fill="#475569"/>
+    <rect x="20" y="52" width="6" height="24" fill="#334155"/>
+    <line x1="6" y1="78" x2="40" y2="78" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating code particles -->
+  <g class="mono" font-size="13" font-weight="700">
+    <text x="515" y="122" fill="#58a6ff" class="p1">&lt;/&gt;</text>
+    <text x="580" y="114" fill="#9be9a8" class="p2">{ }</text>
+    <text x="630" y="128" fill="#a371f7" class="p3">λ</text>
+  </g>
+
+  <!-- ==================== STATE 1: STANDING & WAVING ==================== -->
+  <g class="stand-group">
+    <!-- Speech bubble -->
+    <g transform="translate(178, 108)">
+      <rect x="0" y="0" width="176" height="44" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="1.8"/>
+      <polygon points="18,44 28,44 16,56" fill="#161b22" stroke="#58a6ff" stroke-width="1.8"/>
+      <rect x="17" y="41" width="13" height="5" fill="#161b22"/>
+      <text x="14" y="19" class="mono" font-size="10.5" fill="#9be9a8" font-weight="700">Hey! I&apos;m Naitik 👋</text>
+      <text x="14" y="34" class="mono" font-size="8.8" fill="#c9d1d9">Let&apos;s ship something real</text>
+    </g>
+
+    <!-- Clone character standing -->
+    <g transform="translate(145, 168)" class="bob">
+      <!-- Legs -->
+      <rect x="6" y="64" width="11" height="36" rx="5" fill="#1e293b"/>
+      <rect x="23" y="64" width="11" height="36" rx="5" fill="#1e293b"/>
+      <!-- Shoes -->
+      <rect x="3" y="94" width="17" height="7" rx="3" fill="#58a6ff"/>
+      <rect x="21" y="94" width="17" height="7" rx="3" fill="#58a6ff"/>
+      <!-- Hoodie Torso -->
+      <rect x="2" y="28" width="36" height="40" rx="9" fill="#0f766e"/>
+      <rect x="13" y="28" width="14" height="12" rx="4" fill="#134e4a"/>
+      <text x="10" y="55" class="mono" font-size="9" fill="#9be9a8" font-weight="700">&lt;N/&gt;</text>
+      <!-- Left Arm (relaxed) -->
+      <rect x="-8" y="31" width="11" height="28" rx="5" fill="#115e59"/>
+      <!-- Right Arm (waving!) -->
+      <g transform="translate(22, 34)">
+        <g class="wave-arm">
+          <rect x="15" y="-26" width="10" height="30" rx="5" fill="#14b8a6"/>
+          <circle cx="20" cy="-27" r="6" fill="#f1c27d"/>
+        </g>
+      </g>
+      <!-- Head -->
+      <circle cx="20" cy="10" r="19" fill="#f1c27d"/>
+      <!-- Hair -->
+      <path d="M1,8 C1,-14 39,-14 39,8 C35,-2 26,-4 18,-1 C11,-3 5,1 1,8 Z" fill="#1e1b2e"/>
+      <!-- Glasses -->
+      <rect x="7" y="6" width="11" height="8" rx="2" fill="#0f172a" fill-opacity="0.2" stroke="#0f172a" stroke-width="1.8"/>
+      <rect x="22" y="6" width="11" height="8" rx="2" fill="#0f172a" fill-opacity="0.2" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="18" y1="10" x2="22" y2="10" stroke="#0f172a" stroke-width="1.8"/>
+      <!-- Eyes -->
+      <circle cx="12.5" cy="10" r="2" fill="#0f172a" class="eye"/>
+      <circle cx="27.5" cy="10" r="2" fill="#0f172a" class="eye"/>
+      <!-- Smile -->
+      <path d="M14,19 Q20,24 26,19" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <text x="48" y="294" class="mono" font-size="11" fill="#9be9a8" font-weight="700">STATE: [1/4] STANDING &amp; WAVING</text>
+  </g>
+
+  <!-- ==================== STATE 2: WALKING TO DESK ==================== -->
+  <g class="walk-opacity">
+    <g class="walk-move">
+      <g transform="translate(145, 168)">
+        <!-- Swinging legs -->
+        <g transform="translate(18, 64)">
+          <g class="leg-l">
+            <rect x="-5" y="0" width="11" height="34" rx="5" fill="#1e293b"/>
+            <rect x="-5" y="30" width="17" height="7" rx="3" fill="#58a6ff"/>
+          </g>
+          <g class="leg-r">
+            <rect x="-5" y="0" width="11" height="34" rx="5" fill="#0f172a"/>
+            <rect x="-5" y="30" width="17" height="7" rx="3" fill="#38bdf8"/>
+          </g>
+        </g>
+        <!-- Hoodie Torso -->
+        <rect x="2" y="28" width="36" height="40" rx="9" fill="#0f766e"/>
+        <text x="10" y="55" class="mono" font-size="9" fill="#9be9a8" font-weight="700">&lt;N/&gt;</text>
+        <!-- Head -->
+        <circle cx="20" cy="10" r="19" fill="#f1c27d"/>
+        <path d="M1,8 C1,-14 39,-14 39,8 C35,-2 26,-4 18,-1 C11,-3 5,1 1,8 Z" fill="#1e1b2e"/>
+        <rect x="21" y="6" width="11" height="8" rx="2" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+        <circle cx="26.5" cy="10" r="2" fill="#0f172a"/>
+        <path d="M22,19 Q27,22 30,19" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+    </g>
+    <text x="48" y="294" class="mono" font-size="11" fill="#58a6ff" font-weight="700">STATE: [2/4] WALKING TO WORKSTATION →</text>
+  </g>
+
+  <!-- ==================== STATE 3: SITTING & CODING ==================== -->
+  <g class="sit-group">
+    <g transform="translate(362, 114)">
+      <rect x="-78" y="0" width="178" height="38" rx="10" fill="#161b22" stroke="#9be9a8" stroke-width="1.6"/>
+      <text x="-66" y="16" class="mono" font-size="9.5" fill="#9be9a8" font-weight="700">Building RAG &amp; APIs...</text>
+      <text x="-66" y="30" class="mono" font-size="8.2" fill="#58a6ff">650+ LC · Top 1% LLMs</text>
+    </g>
+    <!-- Seated clone -->
+    <g transform="translate(382, 162)">
+      <!-- Seated legs bent forward -->
+      <rect x="8" y="58" width="38" height="12" rx="5" fill="#1e293b"/>
+      <rect x="38" y="60" width="12" height="38" rx="5" fill="#1e293b"/>
+      <rect x="38" y="92" width="18" height="7" rx="3" fill="#58a6ff"/>
+      <!-- Torso -->
+      <rect x="2" y="26" width="34" height="38" rx="8" fill="#0f766e"/>
+      <text x="8" y="50" class="mono" font-size="8.5" fill="#9be9a8" font-weight="700">&lt;N/&gt;</text>
+      <!-- Typing arms -->
+      <rect x="28" y="42" width="34" height="9" rx="4" fill="#14b8a6" class="type-l"/>
+      <rect x="28" y="48" width="30" height="8" rx="4" fill="#0d9488" class="type-r"/>
+      <circle cx="62" cy="46" r="4.5" fill="#f1c27d" class="type-l"/>
+      <!-- Head looking at monitors -->
+      <circle cx="20" cy="8" r="18" fill="#f1c27d"/>
+      <path d="M2,6 C2,-14 38,-14 38,6 C32,-3 18,-4 2,6 Z" fill="#1e1b2e"/>
+      <rect x="23" y="4" width="10" height="7" rx="2" fill="none" stroke="#0f172a" stroke-width="1.7"/>
+      <circle cx="29" cy="7.5" r="1.8" fill="#0f172a" class="eye"/>
+      <line x1="25" y1="16" x2="31" y2="16" stroke="#7c2d12" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <text x="48" y="294" class="mono" font-size="11" fill="#a371f7" font-weight="700">STATE: [3/4] SITTING &amp; SHIPPING CODE</text>
+  </g>
+
+  <!-- ==================== STATE 4: COFFEE & CELEBRATE CI ==================== -->
+  <g class="celeb-group">
+    <!-- Confetti -->
+    <rect x="370" y="135" width="7" height="7" rx="1" fill="#9be9a8" class="c1"/>
+    <circle cx="420" cy="130" r="4" fill="#58a6ff" class="c2"/>
+    <rect x="440" y="140" width="6" height="6" rx="1" fill="#f59e0b" class="c1"/>
+    <circle cx="388" cy="125" r="3.5" fill="#a371f7" class="c2"/>
+
+    <!-- Badge bubble -->
+    <g transform="translate(274, 102)">
+      <rect x="0" y="0" width="194" height="42" rx="10" fill="#052e16" stroke="#3fb950" stroke-width="2"/>
+      <text x="14" y="18" class="mono" font-size="10.2" fill="#9be9a8" font-weight="700">✓ All CI Checks Passed!</text>
+      <text x="14" y="33" class="mono" font-size="8.4" fill="#e6edf3">Coffee break unlocked ☕</text>
+    </g>
+
+    <!-- Seated relaxing clone sipping coffee -->
+    <g transform="translate(382, 162)" class="bob">
+      <rect x="8" y="58" width="38" height="12" rx="5" fill="#1e293b"/>
+      <rect x="38" y="60" width="12" height="38" rx="5" fill="#1e293b"/>
+      <rect x="38" y="92" width="18" height="7" rx="3" fill="#58a6ff"/>
+      <rect x="2" y="26" width="34" height="38" rx="8" fill="#0f766e"/>
+      <text x="8" y="50" class="mono" font-size="8.5" fill="#9be9a8" font-weight="700">&lt;N/&gt;</text>
+      <!-- Coffee arm -->
+      <g transform="translate(18, 36)">
+        <g class="sip-arm">
+          <rect x="0" y="0" width="30" height="9" rx="4" fill="#14b8a6"/>
+          <rect x="26" y="-8" width="11" height="13" rx="2" fill="#e6edf3"/>
+        </g>
+      </g>
+      <circle cx="20" cy="8" r="18" fill="#f1c27d"/>
+      <path d="M2,6 C2,-14 38,-14 38,6 C32,-3 18,-4 2,6 Z" fill="#1e1b2e"/>
+      <rect x="23" y="4" width="10" height="7" rx="2" fill="none" stroke="#0f172a" stroke-width="1.7"/>
+      <circle cx="29" cy="7.5" r="1.8" fill="#0f172a"/>
+      <path d="M22,16 Q28,21 33,15" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <text x="48" y="294" class="mono" font-size="11" fill="#3fb950" font-weight="700">STATE: [4/4] SIPPING COFFEE &amp; CELEBRATING</text>
+  </g>
+
+  <!-- Right bottom hint -->
+  <text x="640" y="294" class="mono" font-size="10" fill="#8b949e">anshulshakya2005.github.io</text>
+</svg>
