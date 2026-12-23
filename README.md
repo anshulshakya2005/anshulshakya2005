@@ -16,8 +16,16 @@
   <a href="https://linkedin.com/in/naitik-shakya-a53635335"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
   <a href="mailto:naitikshakya01@gmail.com"><img src="https://img.shields.io/badge/Email-Say%20Hi-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
   <a href="https://meeting2execution.vercel.app"><img src="https://img.shields.io/badge/Flagship%20App-Live%20Demo-238636?style=for-the-badge&logo=vercel&logoColor=white" /></a>
+  <a href="https://anshulshakya2005.github.io/anshulshakya2005/"><img src="https://img.shields.io/badge/Interactive%20Clone-Play%20Live-a371f7?style=for-the-badge&logo=githubpages&logoColor=white" /></a>
   <img src="https://komarev.com/ghpvc/?username=anshulshakya2005&style=for-the-badge&color=58a6ff&label=Profile+Views" alt="Profile views" />
 </p>
+
+<!-- ANIMATED DEV CLONE (Stands & Waves → Walks → Sits & Codes → Celebrates CI) -->
+<a href="https://anshulshakya2005.github.io/anshulshakya2005/">
+  <img src="./assets/naitik-clone.svg" width="100%" alt="Animated Naitik Shakya Clone — Click to interact with cursor!" />
+</a>
+<br/>
+<sub><i>Click my clone above to launch the <b>cursor-interactive version</b> (eyes follow cursor, walks, sits when idle, waves on hover, celebrates on click!)</i></sub>
 
 </div>
 
@@ -30,15 +38,15 @@
 ## `About Me`
 
 ```yaml
-developer:      Naitik Shakya
-institute:      IIIT Una — B.Tech Information Technology (2024–2028)
-academics:      9.18 / 10 CGPA  ·  Rank #3 in branch
-certification:  IIT Madras NPTEL Elite — Intro to LLMs (90%, Top 1% of 11,857)
-open_source:    Mridang-2k26 — 12 merged PRs across 6+ frontend modules
+developer:       Naitik Shakya
+institute:       IIIT Una — B.Tech Information Technology (2024–2028)
+academics:       9.18 / 10 CGPA  ·  Rank #3 in branch
+certification:   IIT Madras NPTEL Elite — Intro to LLMs (90%, Top 1% of 11,857)
+open_source:     Mridang-2k26 — 12 merged PRs across 6+ frontend modules
 problem_solving: 650+ LeetCode solved  ·  Contest Rating 1608
 currently_into:
   - Production RAG & semantic search with pgvector (HNSW)
-  - Resilient backend systems (DAG scheduling, idempotency, retries)
+  - Resilient backend systems (ACID transactions, DAGs, idempotency, retries)
   - Clean React + TypeScript interfaces that feel alive
 ```
 
@@ -80,6 +88,7 @@ flowchart LR
 
 | Project | What Makes It Interesting | Stack | Links |
 | :--- | :--- | :--- | :---: |
+| **Prowider** | Lead generation & automatic distribution engine with **MongoDB Atlas ACID transactions**, unique compound indexes, fair persistent rotation, **HMAC-SHA256 idempotent webhooks**, live **SSE** dashboard, **SOLID**, and **9 GoF design patterns** — CI tested on a real MongoDB 8.0 replica set. | `Next.js 15` `TypeScript` `MongoDB` | [Live](https://prowider-lead-distribution-liard.vercel.app/) · [Repo](https://github.com/anshulshakya2005/prowider-lead-distribution) |
 | **Indian Coursera** | Full-stack LMS with student/instructor dashboards, **8 MongoDB collections**, 3-stage course builder, JWT RBAC, Razorpay payments, Cloudinary & Nodemailer. | `MERN` `JWT` `Razorpay` | [Repo](https://github.com/anshulshakya2005/Indian_Coursera) |
 | **Product Pagination API** | Cursor-based pagination over **200,000+ products** with **snapshot-time consistency**, composite DB indexes (`createdAt`, `id`, `category`), and 200×1,000 batch seeding. | `Node.js` `Prisma` `PostgreSQL` | [Repo](https://github.com/anshulshakya2005/task_pagination) |
 | **Mridang-2k26** *(Exp)* | Event website frontend contributor — shipped **12 merged PRs** across **6+ modules**, streamlined booking UX, and fixed responsive card layouts. | `React` `Vite` `Tailwind` | [Profile](https://github.com/anshulshakya2005) |
@@ -98,7 +107,7 @@ flowchart LR
 <img src="https://skillicons.dev/icons?i=cpp,c,py,js,ts&theme=dark" alt="Languages" />
 
 <p><b>Web, APIs & Databases</b></p>
-<img src="https://skillicons.dev/icons?i=react,vite,tailwind,nodejs,express,fastapi,postgres,mongodb,mysql,prisma&theme=dark" alt="Web & DB" />
+<img src="https://skillicons.dev/icons?i=react,nextjs,vite,tailwind,nodejs,express,fastapi,postgres,mongodb,mysql,prisma&theme=dark" alt="Web & DB" />
 
 <p><b>DevOps, Testing & Workflow</b></p>
 <img src="https://skillicons.dev/icons?i=docker,githubactions,git,github,postman,vscode&theme=dark" alt="DevOps & Tools" />
@@ -111,8 +120,8 @@ flowchart LR
   <img src="https://img.shields.io/badge/Groq-LLM%20Inference-f55036?style=flat-square" />
   <img src="https://img.shields.io/badge/FastEmbed-384d%20Vectors-238636?style=flat-square" />
   <img src="https://img.shields.io/badge/Security-JWT%20·%20RBAC%20·%20HMAC--SHA256-a371f7?style=flat-square" />
-  <img src="https://img.shields.io/badge/pytest-Unit%20%26%20Integration-0A9EDC?style=flat-square&logo=pytest&logoColor=white" />
-  <img src="https://img.shields.io/badge/Reliability-DAG%20·%20Idempotency%20·%20Backoff-d29922?style=flat-square" />
+  <img src="https://img.shields.io/badge/Architecture-SOLID%20·%209%20GoF%20Patterns-14b8a6?style=flat-square" />
+  <img src="https://img.shields.io/badge/Reliability-ACID%20·%20DAG%20·%20Idempotency-d29922?style=flat-square" />
 </p>
 
 </div>
@@ -123,7 +132,22 @@ flowchart LR
 <!--                      LIVE STATS & ACTIVITY                   -->
 <!-- ============================================================ -->
 
- 
+## Live Stats & Activity
+
+<div align="center">
+
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=anshulshakya2005&show_icons=true&theme=tokyonight&hide_border=true&bg_color=07101f&title_color=9be9a8&icon_color=58a6ff&text_color=c9d1d9" alt="GitHub Stats" />
+<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=anshulshakya2005&layout=compact&theme=tokyonight&hide_border=true&bg_color=07101f&title_color=9be9a8&text_color=c9d1d9" alt="Top Languages" />
+
+<br/>
+
+<img src="https://streak-stats.demolab.com?user=anshulshakya2005&theme=tokyonight&hide_border=true&background=07101f&ring=9be9a8&fire=58a6ff&currStreakLabel=9be9a8" alt="GitHub Streak" />
+
+<br/>
+
+<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=anshulshakya2005&bg_color=07101f&color=9be9a8&line=58a6ff&point=e6edf3&area=true&hide_border=true" alt="Contribution Activity Graph" />
+
+</div>
 
 ---
 
