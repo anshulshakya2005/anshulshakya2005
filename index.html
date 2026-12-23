@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Naitik Shakya — Interactive Clone</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 20%, #0f2942, #07101f 65%);
+    color: #e6edf3;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    user-select: none;
+    cursor: crosshair;
+  }
+  .hud {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    z-index: 10;
+  }
+  .pill {
+    background: rgba(22, 27, 34, 0.85);
+    border: 1px solid #30363d;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #9be9a8;
+    backdrop-filter: blur(8px);
+  }
+  .controls button {
+    background: #161b22;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    margin-left: 6px;
+    transition: border-color 0.2s, transform 0.1s;
+  }
+  .controls button:hover { border-color: #58a6ff; transform: translateY(-1px); }
+  .floor {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 110px;
+    border-top: 2px solid #1e3a5f;
+    background: linear-gradient(180deg, rgba(15, 41, 66, 0.4), rgba(5, 11, 22, 0.95));
+  }
+  #clone-wrap {
+    position: fixed;
+    bottom: 104px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 140px;
+    cursor: pointer;
+    z-index: 5;
+    transition: bottom 0.18s ease-out;
+  }
+  #bubble {
+    position: absolute;
+    bottom: 145px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #161b22;
+    border: 1.5px solid #58a6ff;
+    color: #e6edf3;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  .hint {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: #8b949e;
+    text-align: center;
+  }
+  .spark {
+    position: fixed;
+    pointer-events: none;
+    font-size: 14px;
+    font-weight: 700;
+    animation: rise 0.95s ease-out forwards;
+    z-index: 20;
+  }
+  @keyframes rise {
+    to { transform: translateY(-70px) scale(1.2); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="hud">
+    <div class="pill">Naitik Clone · State: <strong id="stateLabel">STANDING</strong></div>
+    <div class="controls">
+      <button onclick="setMode('stand')">Stand</button>
+      <button onclick="setMode('sit')">Sit &amp; Code</button>
+      <button onclick="setMode('wave')">Wave</button>
+      <button onclick="setMode('coffee')">Coffee</button>
+      <button onclick="celebrate()">Celebrate 🎉</button>
+    </div>
+  </div>
+
+  <div id="clone-wrap" title="Click or hover me!">
+    <div id="bubble">Move your cursor — I follow!</div>
+    <svg viewBox="0 0 110 140" width="110" height="140">
+      <!-- Legs -->
+      <rect id="legL" x="34" y="88" width="14" height="40" rx="6" fill="#1e293b"/>
+      <rect id="legR" x="62" y="88" width="14" height="40" rx="6" fill="#1e293b"/>
+      <rect id="shoeL" x="30" y="122" width="21" height="9" rx="4" fill="#58a6ff"/>
+      <rect id="shoeR" x="60" y="122" width="21" height="9" rx="4" fill="#58a6ff"/>
+      <!-- Laptop (shown when sitting) -->
+      <g id="laptop" style="display:none">
+        <rect x="24" y="92" width="62" height="6" rx="2" fill="#475569"/>
+        <rect x="30" y="70" width="50" height="22" rx="3" fill="#0b1220" stroke="#9be9a8" stroke-width="1.5"/>
+        <text x="36" y="84" font-family="monospace" font-size="7" fill="#9be9a8">&lt;code/&gt;</text>
+      </g>
+      <!-- Body -->
+      <rect x="28" y="46" width="54" height="48" rx="12" fill="#0f766e"/>
+      <text x="39" y="74" font-family="monospace" font-size="11" fill="#9be9a8" font-weight="700">&lt;N/&gt;</text>
+      <!-- Arms -->
+      <rect id="armL" x="14" y="50" width="14" height="34" rx="6" fill="#115e59"/>
+      <rect id="armR" x="82" y="50" width="14" height="34" rx="6" fill="#14b8a6"/>
+      <rect id="mug" x="88" y="42" width="14" height="16" rx="3" fill="#e6edf3" style="display:none"/>
+      <!-- Head -->
+      <circle cx="55" cy="26" r="24" fill="#f1c27d"/>
+      <path d="M31,24 C31,-4 79,-4 79,24 C73,10 60,9 52,12 C44,9 36,15 31,24 Z" fill="#1e1b2e"/>
+      <!-- Glasses -->
+      <rect x="38" y="20" width="14" height="10" rx="2" fill="rgba(15,23,42,0.18)" stroke="#0f172a" stroke-width="2"/>
+      <rect x="58" y="20" width="14" height="10" rx="2" fill="rgba(15,23,42,0.18)" stroke="#0f172a" stroke-width="2"/>
+      <line x1="52" y1="25" x2="58" y2="25" stroke="#0f172a" stroke-width="2"/>
+      <!-- Pupils track cursor -->
+      <circle id="eyeL" cx="45" cy="25" r="2.6" fill="#0f172a"/>
+      <circle id="eyeR" cx="65" cy="25" r="2.6" fill="#0f172a"/>
+      <path id="mouth" d="M47,36 Q55,42 63,36" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="floor"></div>
+  <div class="hint">Move mouse → eyes track &amp; clone walks · Hover → waves · Click → jump &amp; confetti · Double-click anywhere → sprint there · Idle 3s → sits &amp; codes</div>
+
+<script>
+  const wrap = document.getElementById('clone-wrap');
+  const bubble = document.getElementById('bubble');
+  const stateLabel = document.getElementById('stateLabel');
+  const eyeL = document.getElementById('eyeL');
+  const eyeR = document.getElementById('eyeR');
+  const armR = document.getElementById('armR');
+  const laptop = document.getElementById('laptop');
+  const mug = document.getElementById('mug');
+  const legL = document.getElementById('legL');
+  const legR = document.getElementById('legR');
+  const shoeL = document.getElementById('shoeL');
+  const shoeR = document.getElementById('shoeR');
+
+  let posX = window.innerWidth / 2;
+  let targetX = posX;
+  let mode = 'stand';
+  let idleTimer;
+
+  const lines = [
+    "Hey! I'm Naitik 👋",
+    "Top 1% IIT Madras LLMs!",
+    "9.18 CGPA @ IIIT Una",
+    "650+ LeetCode solved",
+    "Shipping RAG & APIs 🚀",
+    "All CI checks green ✓"
+  ];
+
+  function spawnSpark(x, y, txt, color) {
+    const el = document.createElement('div');
+    el.className = 'spark';
+    el.textContent = txt;
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.color = color;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 950);
+  }
+
+  function setMode(next, msg) {
+    mode = next;
+    stateLabel.textContent = next.toUpperCase();
+    laptop.style.display = next === 'sit' ? 'block' : 'none';
+    mug.style.display = next === 'coffee' ? 'block' : 'none';
+    const sitting = next === 'sit';
+    legL.setAttribute('height', sitting ? '18' : '40');
+    legR.setAttribute('height', sitting ? '18' : '40');
+    shoeL.setAttribute('y', sitting ? '104' : '122');
+    shoeR.setAttribute('y', sitting ? '104' : '122');
+    wrap.style.bottom = sitting ? '82px' : '104px';
+    armR.setAttribute('transform', next === 'wave' ? 'rotate(-135 89 54)' : '');
+    if (msg) bubble.textContent = msg;
+    else if (next === 'sit') bubble.textContent = 'Idle detected → coding RAG 💻';
+    else if (next === 'coffee') bubble.textContent = 'Coffee break unlocked ☕';
+    else if (next === 'wave') bubble.textContent = 'Hello recruiter / dev 👋';
+    else bubble.textContent = 'Move your cursor — I follow!';
+  }
+
+  function celebrate() {
+    setMode('wave', 'CI Passed! Ship it! 🎉');
+    wrap.style.bottom = '170px';
+    setTimeout(() => { wrap.style.bottom = '104px'; }, 240);
+    const items = ['</>', '{ }', '✓', '★', 'λ', '🚀'];
+    const colors = ['#9be9a8', '#58a6ff', '#a371f7', '#f59e0b'];
+    for (let i = 0; i < 10; i++) {
+      spawnSpark(
+        posX + (Math.random() - 0.5) * 140,
+        window.innerHeight - 230 + (Math.random() - 0.5) * 40,
+        items[i % items.length],
+        colors[i % colors.length]
+      );
+    }
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    targetX = Math.max(60, Math.min(window.innerWidth - 60, e.clientX));
+    const dx = Math.max(-2.5, Math.min(2.5, (e.clientX - posX) / 90));
+    const dy = Math.max(-2.2, Math.min(2.2, (e.clientY - (window.innerHeight - 200)) / 120));
+    eyeL.setAttribute('cx', 45 + dx);
+    eyeL.setAttribute('cy', 25 + dy);
+    eyeR.setAttribute('cx', 65 + dx);
+    eyeR.setAttribute('cy', 25 + dy);
+
+    if (mode === 'sit') setMode('stand', 'On my way!');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => setMode('sit'), 3000);
+  });
+
+  document.addEventListener('dblclick', (e) => {
+    targetX = Math.max(60, Math.min(window.innerWidth - 60, e.clientX));
+    spawnSpark(e.clientX, e.clientY, 'ship it!', '#9be9a8');
+  });
+
+  wrap.addEventListener('mouseenter', () => {
+    setMode('wave', lines[Math.floor(Math.random() * lines.length)]);
+  });
+
+  wrap.addEventListener('click', (e) => {
+    e.stopPropagation();
+    celebrate();
+  });
+
+  function loop() {
+    const dist = targetX - posX;
+    if (Math.abs(dist) > 2 && mode !== 'sit') {
+      posX += dist * 0.045;
+      wrap.style.left = posX + 'px';
+      if (Math.abs(dist) > 18) stateLabel.textContent = 'WALKING';
+    } else if (stateLabel.textContent === 'WALKING') {
+      stateLabel.textContent = mode.toUpperCase();
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+</script>
+</body>
+</html>
